@@ -1,0 +1,40 @@
+# Real Estate Price Estimator
+
+Elizabeth Cordova – Competency 1
+
+This project estimates a property's price per unit area to give real estate agents a starting point. **It is an estimate, not an appraisal.**
+
+## Dataset
+
+Yeh, I. (2018). Real Estate Valuation [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5J30W. Licensed under CC BY 4.0.
+
+## How to run it
+
+1. `py -m venv .venv`
+2. `.venv\Scripts\python -m pip install -r requirements.txt`
+3. Open `CordovaComp1.ipynb`, pick the `.venv` kernel, and click **Run All**.
+
+You need internet because the data downloads automatically. I used random_state=42, so you'll get the same results.
+
+## What I did
+
+I explored the data, split it into 80% training and 20% test, built a pipeline to prepare the data, compared 3 models on the training data, and tested the best one (Random Forest) on the test data.
+
+**Features:** I left out "No" (just a row number) and transaction date (only one year of data and barely affects price). I used a log on distance to the MRT because a few properties were very far away. I kept house age, convenience stores, latitude, and longitude because they all affect price.
+
+## Results
+
+I used **MAE**, which is how far off the estimate is on average.
+
+- **MAE: 4.22**, so estimates were off by about 4 (about 11%)
+- **R squared: 0.80**, so the model explains about 80% of the price differences
+
+## Why test on new data?
+
+The model's error was 3.29 on data it learned from, but 5.82 on new data. A model can memorize its training data, so testing on that same data makes it look better than it really is.
+
+## Limitations
+
+- **Not an appraisal.** The model only uses 5 basic features and doesn't know about size, condition, or the current market.
+- **One place and time.** The data is from one area in Taiwan in 2012 to 2013. Other places and years have different prices, so it may not work there.
+- **Small dataset** with one possible outlier.
